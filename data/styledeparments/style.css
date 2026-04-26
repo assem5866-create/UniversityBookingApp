@@ -1,0 +1,105 @@
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --navy: #0C1B33; --blue: #378ADD; --blue-light: #e8f3fb; --green: #3b6d11; --green-light: #eaf3de; --radius: 10px; }
+    body { min-height: 100vh; background: #edf0f4; font-family: 'Cairo', sans-serif; }
+
+    .navbar {
+      background: var(--navy); height: 62px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 16px rgba(12,27,51,0.3);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo { width: 36px; height: 36px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .nav-title-wrap { display: flex; flex-direction: column; }
+    .nav-title { font-size: 14px; color: #fff; font-weight: 600; }
+    .nav-faculty-tag { font-size: 10px; color: rgba(55,138,221,0.8); font-weight: 500; }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-user-wrap { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 10px; border-radius: 8px; transition: background 0.2s; }
+    .nav-user-wrap:hover { background: rgba(255,255,255,0.08); }
+    .nav-avatar { width: 34px; height: 34px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #fff; flex-shrink: 0; }
+    .nav-name { font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 500; }
+    .nav-logout { font-size: 12px; color: rgba(255,255,255,0.4); cursor: pointer; background: none; border: 1px solid rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 6px; font-family: 'Cairo', sans-serif; transition: all 0.2s; }
+    .nav-logout:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+    .layout { display: grid; grid-template-columns: 230px 1fr; min-height: calc(100vh - 62px); }
+
+    .sidebar { background: #fff; border-left: 1px solid #eee; padding: 20px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .faculty-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 100%);
+      border-radius: 12px; padding: 16px; margin-bottom: 16px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .faculty-card::before { content: '🔬'; position: absolute; top: -8px; right: -8px; font-size: 50px; opacity: 0.08; }
+    .faculty-card-icon { font-size: 28px; margin-bottom: 6px; }
+    .faculty-card-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .faculty-card-en { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+    .faculty-card-badge { display: inline-block; margin-top: 8px; font-size: 10px; padding: 3px 10px; border-radius: 20px; background: rgba(55,138,221,0.3); color: #7bbef5; font-weight: 600; border: 1px solid rgba(55,138,221,0.3); }
+
+    .sidebar-label { font-size: 10px; font-weight: 600; color: #aaa; letter-spacing: 0.07em; padding: 0 10px; margin-bottom: 6px; margin-top: 14px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; cursor: pointer; border: none; background: none; width: 100%; text-align: right; transition: background 0.15s; font-family: 'Cairo', sans-serif; }
+    .nav-item:hover { background: #f5f7fa; }
+    .nav-item.active { background: var(--blue-light); }
+    .nav-item-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+    .nav-item-name { font-size: 13px; color: #333; }
+    .nav-item.active .nav-item-name { color: var(--blue); font-weight: 600; }
+
+    .main { padding: 28px; }
+    .page-header { margin-bottom: 24px; }
+    .page-header-top { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+    .page-icon { font-size: 28px; }
+    .page-title { font-size: 22px; font-weight: 700; color: #111; }
+    .page-sub { font-size: 13px; color: #999; margin-top: 2px; padding-right: 42px; }
+
+    .tabs { display: flex; gap: 4px; background: #fff; border-radius: 12px; padding: 6px; margin-bottom: 24px; border: 1px solid #eee; width: fit-content; }
+    .tab-btn { padding: 10px 24px; border-radius: 8px; border: none; background: none; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 500; color: #888; cursor: pointer; transition: all 0.2s; }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .tab-btn:not(.active):hover { background: #f0f0f0; color: #333; }
+
+    .dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .dept-card {
+      background: #fff; border-radius: 14px; border: 1.5px solid #eee;
+      padding: 22px 16px; cursor: pointer; transition: all 0.22s;
+      text-align: center; position: relative;
+      animation: fadeUp 0.35s ease forwards; opacity: 0;
+    }
+    .dept-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(12,27,51,0.1); border-color: var(--blue); }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .dept-icon { font-size: 34px; margin-bottom: 10px; }
+    .dept-name { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 5px; }
+    .dept-count { font-size: 11px; color: #aaa; }
+    .dept-badge { position: absolute; top: 11px; left: 11px; font-size: 10px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+    .badge-general { background: #e8f3fb; color: #378ADD; }
+    .badge-special { background: #f0e8ff; color: #7c3aed; }
+    .dept-arrow { position: absolute; bottom: 13px; left: 13px; width: 24px; height: 24px; background: #f5f5f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .dept-card:hover .dept-arrow { background: var(--blue); }
+    .dept-card:hover .dept-arrow svg path { stroke: white; }
+
+    .bookings-empty { text-align: center; padding: 48px; color: #aaa; }
+    .booking-item { background: #fff; border-radius: 12px; border: 1px solid #eee; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 16px; transition: all 0.2s; }
+    .booking-item:hover { box-shadow: 0 4px 16px rgba(12,27,51,0.08); }
+    .booking-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+    .booking-info { flex: 1; }
+    .booking-title { font-size: 13px; font-weight: 600; color: #111; }
+    .booking-meta { font-size: 12px; color: #999; margin-top: 3px; }
+    .booking-badge { font-size: 11px; padding: 4px 10px; border-radius: 8px; background: var(--green-light); color: var(--green); font-weight: 600; flex-shrink: 0; }
+    .cancel-btn { font-size: 11px; padding: 5px 12px; border-radius: 8px; background: #fee2e2; color: #991b1b; border: none; cursor: pointer; font-family: 'Cairo', sans-serif; font-weight: 600; transition: all 0.2s; flex-shrink: 0; }
+    .cancel-btn:hover { background: #fca5a5; }
+
+    .stats-bar { display: flex; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
+    .stat-card { background: #fff; border-radius: 12px; border: 1px solid #eee; padding: 14px 20px; flex: 1; min-width: 120px; }
+    .stat-num { font-size: 24px; font-weight: 700; color: var(--navy); }
+    .stat-label { font-size: 11px; color: #aaa; margin-top: 2px; }
+
+    .overlay { position: fixed; inset: 0; background: rgba(12,27,51,0.5); backdrop-filter: blur(3px); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .overlay.open { opacity: 1; pointer-events: all; }
+    .confirm-box { background: #fff; border-radius: 16px; padding: 28px; max-width: 340px; width: 100%; text-align: center; transform: scale(0.95); transition: transform 0.2s; }
+    .overlay.open .confirm-box { transform: scale(1); }
+    .confirm-icon { font-size: 36px; margin-bottom: 12px; }
+    .confirm-title { font-size: 16px; font-weight: 600; color: #111; margin-bottom: 8px; }
+    .confirm-sub { font-size: 12px; color: #888; margin-bottom: 20px; line-height: 1.6; }
+    .confirm-actions { display: flex; gap: 10px; }
+    .confirm-cancel-btn { flex: 1; height: 40px; border: 1.5px solid #e0e0e0; border-radius: 8px; background: none; color: #888; font-family: 'Cairo', sans-serif; font-size: 13px; cursor: pointer; }
+    .confirm-delete-btn { flex: 1; height: 40px; background: #ef4444; border: none; border-radius: 8px; color: #fff; font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    @media (max-width: 768px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } .main { padding: 16px; } }
+ 

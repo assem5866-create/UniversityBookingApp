@@ -1,0 +1,98 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كلية العلوم — نظام الحجز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="styleindex/style.css">
+  
+</head>
+<body>
+<div class="page">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="10" r="5" fill="white" opacity="0.9"/>
+          <path d="M4 24c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <path d="M14 3v4M7 6l2.5 2.5M21 6l-2.5 2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="faculty-label">🔬 كلية العلوم</div>
+      <div class="site-name">نظام حجز المواعيد</div>
+      <div class="site-sub">البوابة الرسمية لحجز مواعيد الدكاترة — كلية العلوم</div>
+    </div>
+    <div class="left-bottom">
+      <div class="divider-left"></div>
+      <div class="left-tag" style="font-size:10px; color:rgba(55,138,221,0.75); letter-spacing:0.09em; text-transform:uppercase; margin-bottom:14px;">آمن · رسمي · 2025</div>
+      <div class="progress-strip">
+        <div class="progress-label">نسبة اكتمال النموذج</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div class="progress-pct" id="progressPct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+    <div id="formView">
+      <div class="form-title">تسجيل الدخول</div>
+      <div class="form-subtitle">أدخل بياناتك للوصول إلى نظام الحجز</div>
+
+      <div class="field" id="f-sid">
+        <label>رقم الطالب</label>
+        <input id="sid" type="text" placeholder="مثال: 20231045" maxlength="10" inputmode="numeric"/>
+        <div class="error-msg" id="err-sid">رقم الطالب من 6 إلى 10 أرقام</div>
+      </div>
+
+      <div class="field" id="f-password">
+        <label>كلمة المرور</label>
+        <input id="password" type="password" placeholder="أدخل كلمة المرور"/>
+        <div class="error-msg" id="err-password">كلمة المرور 4 أحرف على الأقل</div>
+      </div>
+
+      <div class="remember-row">
+        <div class="remember-left" onclick="toggleRemember()">
+          <div class="custom-check" id="customCheck">
+            <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+              <path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="remember-text">تذكرني</span>
+        </div>
+        <span class="forgot-link">نسيت كلمة المرور؟</span>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" disabled onclick="handleLogin()">
+        <span class="btn-text">دخول</span>
+        <div class="btn-spinner"></div>
+      </button>
+
+      <div style="text-align:center; margin-top:16px; font-size:12px; color:#aaa;">
+        مشكلة في الدخول؟
+        <a href="#" style="color:var(--blue); text-decoration:none; font-weight:600;" onclick="return false">تواصل مع الإدارة</a>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successView">
+      <div class="success-circle">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M8 16l5 5 11-10" stroke="#3b6d11" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="success-title" id="welcomeTitle">أهلاً بك!</div>
+      <div class="success-sub">تم تسجيل دخولك بنجاح في نظام حجز مواعيد كلية العلوم</div>
+      <button class="go-btn" onclick="goToDepts()">الانتقال إلى الأقسام ←</button>
+    </div>
+  </div>
+</div>
+<script src="scriptindex/script.js"></script>
+</body>
+</html>

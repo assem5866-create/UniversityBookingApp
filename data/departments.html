@@ -1,0 +1,106 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كلية العلوم — الأقسام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styledeparments/style.css">
+  
+    
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="10" r="5" fill="white" opacity="0.9"/>
+        <path d="M4 26c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="nav-title-wrap">
+      <div class="nav-title">نظام الحجز الجامعي</div>
+      <div class="nav-faculty-tag">🔬 كلية العلوم</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-user-wrap" onclick="goToProfile()" style="cursor:pointer;">
+      <div class="nav-avatar" id="navAvatar">ط</div>
+      <div class="nav-name" id="navName">الطالب</div>
+    </div>
+    <button class="nav-logout" onclick="logout()">خروج</button>
+  </div>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="faculty-card">
+      <div class="faculty-card-icon">🔬</div>
+      <div class="faculty-card-name">كلية العلوم</div>
+      <div class="faculty-card-en">Faculty of Science</div>
+      <span class="faculty-card-badge">طالب علوم</span>
+    </div>
+    <div class="sidebar-label">القائمة</div>
+    <button class="nav-item active" id="navDepts" onclick="showView('dept')">
+      <div class="nav-item-icon" style="background:#eef2ff">🏠</div>
+      <span class="nav-item-name">الأقسام</span>
+    </button>
+    <button class="nav-item" id="navBookings" onclick="showView('bookings')">
+      <div class="nav-item-icon" style="background:#eaf3de">📋</div>
+      <span class="nav-item-name">حجوزاتي</span>
+    </button>
+    <button class="nav-item" id="navProfile" onclick="goToProfile()">
+      <div class="nav-item-icon" style="background:#f0e8ff">👤</div>
+      <span class="nav-item-name">بياناتي</span>
+    </button>
+  </aside>
+
+  <main class="main">
+    <div id="deptView">
+      <div class="page-header">
+        <div class="page-header-top">
+          <div class="page-icon">🔬</div>
+          <div class="page-title">كلية العلوم</div>
+        </div>
+        <div class="page-sub">اختر القسم المناسب لك لحجز موعد مع أحد الدكاترة</div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" id="tabGeneral" onclick="showDeptTab('general')">الأقسام العامة</button>
+        <button class="tab-btn" id="tabSpecial" onclick="showDeptTab('special')">الأقسام الخاصة</button>
+      </div>
+      <div id="generalDepts"></div>
+      <div id="specialDepts" style="display:none"></div>
+    </div>
+
+    <div id="bookingsView" style="display:none">
+      <div class="page-header">
+        <div class="page-header-top">
+          <div class="page-icon">📋</div>
+          <div class="page-title">حجوزاتي</div>
+        </div>
+        <div class="page-sub">جميع مواعيدك المحجوزة في كلية العلوم</div>
+      </div>
+      <div class="stats-bar" id="statsBar"></div>
+      <div id="bookingsList"></div>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="cancelOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗓️</div>
+    <div class="confirm-title">إلغاء الموعد</div>
+    <div class="confirm-sub" id="cancelSubText">هل أنت متأكد من إلغاء هذا الموعد؟</div>
+    <div class="confirm-actions">
+      <button class="confirm-cancel-btn" onclick="closeCancelModal()">تراجع</button>
+      <button class="confirm-delete-btn" onclick="confirmCancel()">إلغاء الموعد</button>
+    </div>
+  </div>
+</div>
+<script src="scriptdeparments/script.js"></script>
+ 
+  
+</body>
+</html>

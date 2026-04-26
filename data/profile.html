@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>كلية العلوم — بيانات الطالب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styleprofile/style.css">
+ 
+    
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+        <circle cx="14" cy="10" r="5" fill="white" opacity="0.9"/>
+        <path d="M4 26c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-title">نظام الحجز الجامعي</div>
+      <div class="nav-faculty-tag">🔬 كلية العلوم</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-avatar" id="navAvatar">ط</div>
+    <button class="nav-logout" onclick="logout()">خروج</button>
+  </div>
+</nav>
+
+<div class="main">
+
+  <a class="back-link" onclick="history.back()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M9 3l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    العودة
+  </a>
+
+  <div class="avatar-block">
+    <div class="big-avatar" id="bigAvatar">ط</div>
+    <div class="avatar-sid" id="avatarSid">رقم الطالب: —</div>
+    <span class="avatar-badge">🔬 طالب كلية العلوم</span>
+  </div>
+
+  <div class="card">
+
+    <div class="field-item">
+      <div class="field-icon">🪪</div>
+      <div class="field-text">
+        <div class="field-label">الاسم بالكامل</div>
+        <div class="field-value empty" id="valName">هيتجاب من DB</div>
+      </div>
+      <div class="field-dot pending"></div>
+    </div>
+
+    <div class="field-item">
+      <div class="field-icon">🆔</div>
+      <div class="field-text">
+        <div class="field-label">رقم الطالب</div>
+        <div class="field-value" id="valSid">—</div>
+      </div>
+      <div class="field-dot"></div>
+    </div>
+
+    <div class="field-item">
+      <div class="field-icon">📧</div>
+      <div class="field-text">
+        <div class="field-label">البريد الإلكتروني الجامعي</div>
+        <div class="field-value empty" id="valEmail">هيتجاب من DB</div>
+      </div>
+      <div class="field-dot pending"></div>
+    </div>
+
+    <div class="field-item">
+      <div class="field-icon">📞</div>
+      <div class="field-text">
+        <div class="field-label">رقم الهاتف</div>
+        <div class="field-value empty" id="valPhone">هيتجاب من DB</div>
+      </div>
+      <div class="field-dot pending"></div>
+    </div>
+
+    <div class="field-item">
+      <div class="field-icon">📅</div>
+      <div class="field-text">
+        <div class="field-label">سنة القيد</div>
+        <div class="field-value empty" id="valYear">هيتجاب من DB</div>
+      </div>
+      <div class="field-dot pending"></div>
+    </div>
+
+  </div>
+
+  <button class="bottom-btn" onclick="history.back()">العودة إلى الأقسام ←</button>
+
+</div>
+<script src="scriptprofile/script.js"></script>
+ 
+   
+</body>
+</html>
